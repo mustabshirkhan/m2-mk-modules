@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+	<route url="/V1/MkMage-commissionmanager/commissionmanager" method="POST">
+		<service class="MkMage\SalesRepresentative\Api\CommissionManagerRepositoryInterface" method="save"/>
+		<resources>
+			<resource ref="MkMage_SalesRepresentative::CommissionManager_save"/>
+		</resources>
+	</route>
+	<route url="/V1/MkMage-commissionmanager/commissionmanager/search" method="GET">
+		<service class="MkMage\SalesRepresentative\Api\CommissionManagerRepositoryInterface" method="getList"/>
+		<resources>
+			<resource ref="MkMage_SalesRepresentative::CommissionManager_view"/>
+		</resources>
+	</route>
+	<route url="/V1/MkMage-commissionmanager/commissionmanager/:commissionmanagerId" method="GET">
+		<service class="MkMage\SalesRepresentative\Api\CommissionManagerRepositoryInterface" method="get"/>
+		<resources>
+			<resource ref="MkMage_SalesRepresentative::CommissionManager_view"/>
+		</resources>
+	</route>
+	<route url="/V1/MkMage-commissionmanager/commissionmanager/:commissionmanagerId" method="PUT">
+		<service class="MkMage\SalesRepresentative\Api\CommissionManagerRepositoryInterface" method="save"/>
+		<resources>
+			<resource ref="MkMage_SalesRepresentative::CommissionManager_update"/>
+		</resources>
+	</route>
+	<route url="/V1/MkMage-commissionmanager/commissionmanager/:commissionmanagerId" method="DELETE">
+		<service class="MkMage\SalesRepresentative\Api\CommissionManagerRepositoryInterface" method="deleteById"/>
+		<resources>
+			<resource ref="MkMage_SalesRepresentative::CommissionManager_delete"/>
+		</resources>
+	</route>
+</routes>

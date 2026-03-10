@@ -1,0 +1,57 @@
+<?xml version="1.0" ?>
+<!-- /** * MkMage_SalesRepresentative extension * * NOTICE OF LICENSE * * This source file is subject to the MIT License * that is bundled with this package in the file LICENSE.txt. * It is also available through the world-wide-web at this URL: *
+http://opensource.org/licenses/mit-license.php * * @category MkMage * @package MkMage_SalesRepresentative * @copyright Copyright (c) 2023-24 * @license http://opensource.org/licenses/mit-license.php MIT License */ /** * Sales Representative Module
+File * * @category MkMage * @package MkMage_SalesRepresentative */ -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="MkMage" translate="label" sortOrder="100">
+            <label>MkMage Extensions</label>
+        </tab>
+        <section id="salesrepresentative" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Sales Respresentative</label>
+            <resource>MkMage_SalesRepresentative::MkMage_salesrepresentative</resource>
+            <tab>MkMage</tab>
+<!--            <group id="toolbox" translate="label" type="text" sortOrder="0" showInDefault="1" showInWebsite="1" showInStore="1">-->
+<!--                <frontend_model>MkMage\Core\Block\Adminhtml\System\Config\Form\ToolbarFieldset</frontend_model>-->
+<!--                <field id="version" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">-->
+<!--                    <frontend_model>MkMage\Core\Block\Adminhtml\System\Config\Form\CoreModuleInformation</frontend_model>-->
+<!--                    <attribute type="folio_extension_name">Sales Representative</attribute>-->
+<!--                    <attribute type="user_guide">https://commercemarketplace.adobe.com/media/catalog/product/MkMageecommerce-magento2-productattachments-2-0-4-ce/user_guides.pdf?1696320457</attribute>-->
+<!--                </field>-->
+<!--            </group>-->
+            <group id="general" translate="label" type="text" sortOrder="0" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Module Configuration</label>
+                <field id="enabled" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Module Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="assign_sales_rep" translate="label" type="select" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="0" canRestore="1">
+                    <label>Assign Sales Representative to Customer Group</label>
+                    <frontend_model>MkMage\SalesRepresentative\Block\Adminhtml\Form\Field\AssignSalesRep</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                </field>
+
+                <group id="email_settings" translate="label" type="text" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Email Settings</label>
+
+                    <field id="identity" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Email Sender</label>
+                        <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                        <depends>
+                            <field id="enabled">1</field>
+                        </depends>
+                    </field>
+                    <field id="template" translate="label comment" type="select" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                        <label>Email template</label>
+                        <comment>Email template chosen based on theme fallback when "Default" option is selected.</comment>
+                        <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                        <depends>
+                            <field id="enabled">1</field>
+                        </depends>
+                    </field>
+                </group>
+            </group>
+        </section>
+    </system>
+</config>

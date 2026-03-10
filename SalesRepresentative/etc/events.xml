@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!--
+/**
+* MkMage_SalesRepresentative extension
+*
+* NOTICE OF LICENSE
+*
+* This source file is subject to the MIT License
+* that is bundled with this package in the file LICENSE.txt.
+* It is also available through the world-wide-web at this URL:
+* http://opensource.org/licenses/mit-license.php
+*
+* @category MkMage
+* @package MkMage_SalesRepresentative
+* @copyright Copyright (c) 2023-24
+* @license http://opensource.org/licenses/mit-license.php MIT License
+*/
+/**
+* Sales Representative Events File
+*
+* @category MkMage
+* @package MkMage_SalesRepresentative
+*/
+
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="adminhtml_customer_save_after">
+        <observer name="customerSave" instance="MkMage\SalesRepresentative\Observer\CustomerSaveAfter" />
+	</event>
+    <event name="sales_order_place_after">
+        <observer name="saveSalesRepCommissions" instance="MkMage\SalesRepresentative\Observer\CommissionSaveAfter"/>
+        <observer name="saveSalesRepToOrder" instance="MkMage\SalesRepresentative\Observer\PlaceOrderAfter"/>
+        <observer name="sendEmailToSalesRep" instance="MkMage\SalesRepresentative\Observer\SendEmailToSalesRep"/>
+    </event>
+    <event name="layout_generate_blocks_after">
+        <observer name="remove_block" instance="MkMage\SalesRepresentative\Observer\RemoveSalesRepresentativeTab" />
+    </event>
+</config>

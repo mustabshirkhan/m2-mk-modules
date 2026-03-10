@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!--
+/**
+* MkMage_SalesRepresentative extension
+*
+* NOTICE OF LICENSE
+*
+* This source file is subject to the MIT License
+* that is bundled with this package in the file LICENSE.txt.
+* It is also available through the world-wide-web at this URL:
+* http://opensource.org/licenses/mit-license.php
+*
+* @category MkMage
+* @package MkMage_SalesRepresentative
+* @copyright Copyright (c) 2023-24
+* @license http://opensource.org/licenses/mit-license.php MIT License
+*/
+/**
+* Sales Representative Sales Order View File
+*
+* @category MkMage
+* @package MkMage_SalesRepresentative
+*/
+
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="extra_customer_info">
+            <block class="MkMage\SalesRepresentative\Block\Adminhtml\Order\SalesOrderViewEdit" name="admin_salesrepresentatve_field" template="MkMage_SalesRepresentative::order/view.phtml" />
+        </referenceBlock>
+    </body>
+</page>

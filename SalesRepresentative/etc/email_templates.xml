@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="salesrepresentative_general_email_settings_template" label="Email Template for Sales Rep" file="order_notification.html" type="html" module="MkMage_SalesRepresentative"
+              area="frontend"/>
+</config>

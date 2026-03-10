@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!--
+/**
+* MkMage_FlashShipping extension
+*
+* NOTICE OF LICENSE
+*
+* This source file is subject to the MIT License
+* that is bundled with this package in the file LICENSE.txt.
+* It is also available through the world-wide-web at this URL:
+* http://opensource.org/licenses/mit-license.php
+*
+* @category MkMage
+* @package MkMage_FlashShipping
+* @copyright Copyright (c) 2021-22
+* @license http://opensource.org/licenses/mit-license.php MIT License
+*/
+/**
+* Order Report E-Mail Templete
+*
+* @category MkMage
+* @package MkMage_FlashShipping
+*/
+
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="flashshipping_printlabel_email" label="Maintenance Mode Contact Email Template" file="printlabelEmail.html" type="html" module="MkMage_FlashShipping" area="frontend"/>
+</config>

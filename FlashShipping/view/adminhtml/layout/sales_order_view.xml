@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="admin-2columns-left"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="order_tab_info">
+            <block class="MkMage\FlashShipping\Block\Adminhtml\Order\AbstractOrderWithLabel" name="order_shipping_view"
+                   template="MkMage_FlashShipping::order/view/info.phtml"/>
+        </referenceBlock>
+    </body>
+</page>

@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<!--
+/**
+* MkMage_SalesRepresentative extension
+*
+* NOTICE OF LICENSE
+*
+* This source file is subject to the MIT License
+* that is bundled with this package in the file LICENSE.txt.
+* It is also available through the world-wide-web at this URL:
+* http://opensource.org/licenses/mit-license.php
+*
+* @category MkMage
+* @package MkMage_SalesRepresentative
+* @copyright Copyright (c) 2023-24
+* @license http://opensource.org/licenses/mit-license.php MIT License
+*/
+/**
+* Sales Representative Indexer File
+*
+* @category MkMage
+* @package MkMage_SalesRepresentative
+*/
+
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Indexer/etc/indexer.xsd">
+    <indexer id="customer_grid" class="Magento\Framework\Indexer\Action\Entity" primary="customer">
+        <fieldset name="customer" source="Magento\Customer\Model\ResourceModel\Customer\Collection"
+            provider="Magento\Customer\Model\Indexer\AttributeProvider">
+            <field name="sales_representative_id" xsi:type="filterable" dataType="varchar"/>
+        </fieldset>
+    </indexer>
+</config>

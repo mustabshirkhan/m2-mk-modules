@@ -1,0 +1,22 @@
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="\Magento\Framework\Mail\Template\TransportBuilder"
+                type="MkMage\FlashShipping\Model\Mail\TransportBuilder"/>
+    <preference for="Magento\Shipping\Block\Tracking\Popup" type="MkMage\FlashShipping\Block\TrackOrder"/>
+    <preference for="Magento\Sales\Block\Adminhtml\Order\AbstractOrder"
+                type="MkMage\FlashShipping\Block\Adminhtml\Order\AbstractOrderWithLabel"/>
+
+    <type name="MkMage\FlashShipping\Logger\Handler">
+        <arguments>
+            <argument name="filesystem" xsi:type="object">Magento\Framework\Filesystem\Driver\File</argument>
+        </arguments>
+    </type>
+    <type name="MkMage\FlashShipping\Logger\Logger">
+        <arguments>
+            <argument name="name" xsi:type="string">FlashShippingLogger</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="system" xsi:type="object">MkMage\FlashShipping\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

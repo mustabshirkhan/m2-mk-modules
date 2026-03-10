@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="MkMage_sales_reps" resource="default" engine="innodb" comment="Sales Representative Table">
+        <column xsi:type="smallint" name="entity_id" padding="6" unsigned="true" nullable="false" identity="true" comment="Sales Representative ID"/>
+        <column xsi:type="int" name="user_id" padding="10" unsigned="true" nullable="true" identity="false" comment="User ID"/>
+        <column xsi:type="varchar" name="name" nullable="true" length="255" comment="Name"/>
+        <column xsi:type="varchar" name="salesrep_email" nullable="true" length="255" comment="Email"/>
+        <column xsi:type="varchar" name="phone_number" length="20" comment="Phone Number"/>
+        <column xsi:type="varchar" name="avatar" length="255" comment="Avatar"/>
+        <column xsi:type="text" name="additional_info" nullable="true" comment="Additional Info"/>
+        <column xsi:type="smallint" name="status" padding="6" unsigned="true" nullable="false" default="1" comment="Status"/>
+        <column xsi:type="decimal" name="commission_rate" nullable="true" comment="Commission Rate" scale="4" precision="12"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_MKMAGE_SALESREP_ADMIN_USER_USER_ID" table="MkMage_sales_reps" column="user_id" referenceTable="admin_user" referenceColumn="user_id" onDelete="CASCADE"/>
+    </table>
+    <table name="sales_order" resource="sales" engine="innodb" comment="Sales Order">
+        <column xsi:type="varchar" name="sales_representative_id" nullable="true" length="255" comment="Sales Representative"/>
+        <column name="commission_rate" nullable="true" xsi:type="varchar" comment="commission_rate" length="255"/>
+        <column name="commission_amount" nullable="true" xsi:type="varchar" comment="commission_amount" length="255"/>
+        <column name="payment_status" nullable="true" xsi:type="varchar" comment="Payment Status" length="255"/>
+    </table>
+    <table name="sales_order_grid" resource="sales" engine="innodb" comment="Sales Order">
+        <column xsi:type="varchar" name="sales_representative_id" nullable="true" length="255" comment="Sales Representative"/>
+        <column name="commission_rate" nullable="true" xsi:type="varchar" comment="commission_rate" length="255"/>
+        <column name="commission_amount" nullable="true" xsi:type="varchar" comment="commission_amount" length="255"/>
+        <column name="payment_status" nullable="true" xsi:type="varchar" comment="Payment Status" length="255"/>
+    </table>
+
+    <!-- Commission Manager -->
+    <table name="MkMage_commission_manager" resource="default" engine="innodb" comment="MkMage_commissionmanager_commissionmanager Table">
+        <column xsi:type="int" name="entity_id" padding="10" unsigned="true" nullable="false" identity="true" comment="Entity Id"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <column xsi:type="int" name="order_id" padding="10" unsigned="true" nullable="true" identity="false" comment="Order ID"/>
+        <column name="commission_rate" nullable="true" xsi:type="decimal" comment="Commission Rate" scale="4" precision="12"/>
+        <column name="commission_amount" nullable="true" xsi:type="decimal" comment="Commission Amount" scale="4" precision="12"/>
+        <column name="sales_representative_id" nullable="true" xsi:type="smallint" comment="Salesrep Id" identity="false"/>
+        <column name="payment_status" nullable="true" xsi:type="varchar" comment="Payment Status" length="255"/>
+        <constraint xsi:type="foreign" referenceId="FK_MKMAGE_COMMISSIONMANAGER_SALES_ORDER_ENTITY_ID" table="MkMage_commission_manager" column="order_id" referenceTable="sales_order" referenceColumn="entity_id" onDelete="CASCADE"/>
+    </table>
+
+</schema>

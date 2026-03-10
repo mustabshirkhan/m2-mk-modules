@@ -1,0 +1,14 @@
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <job name="MkMage_flashshipping_cronjob" instance="MkMage\FlashShipping\Cron\NotifyPickupCallCron"
+             method="execute">
+            <config_path>carriers/flashshipping/flashshipping_cron_schedule/flashshipping_pickup_call_cron</config_path>
+        </job>
+        <job name="MkMage_flashshipping_fallback_printlabel_email"
+             instance="MkMage\FlashShipping\Cron\SendPrintLabelEmailCron"
+             method="execute">
+            <schedule>0 * * * *</schedule>
+        </job>
+    </group>
+</config>

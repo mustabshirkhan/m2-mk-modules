@@ -1,0 +1,27 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+// @codingStandardsIgnoreFile
+?>
+<?php /** @var $block \Magento\Sales\Block\Adminhtml\Order\View\Tab\Info */ ?>
+<?php $_order = $block->getOrder() ?>
+
+<?php if($_order->getOrderNotes()): ?>
+    <section class="admin__page-section order-view-comments">
+        <div class="admin__page-section-title">
+            <span class="title"><?= /* @escapeNotVerified */ __('Order Notes') ?></span>
+        </div>
+        <div class="admin__page-section-content">
+            <div class="admin__page-section-item order-comments">                    
+                <div class="admin__page-section-item-content">
+                    <div class="order-payment-method-title">
+                        <?= $_order->getOrderNotes(); ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<?php endif; ?>

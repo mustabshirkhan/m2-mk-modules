@@ -1,0 +1,10 @@
+type Mutation {
+    setOrderNotes(input: SetOrderNotesInput @doc(description: "An optional input object that assigns the specified ID to the cart.")): OrderNotesOutput @resolver(class: "\\MkMage\\OrderNotes\\Model\\Resolver\\OrderNotes") @doc(description:"Order Notes Output")
+}
+input SetOrderNotesInput @doc(description: "Order note request.") {
+    cart_id: String! @doc(description: "The unique ID of a `Cart` object.")
+    order_notes: String @doc(description: "Order notes.")
+}
+type OrderNotesOutput @doc(description: "Contains the results of the request to place an order.") {
+    success_message: String @doc(description: "Success Message")
+}

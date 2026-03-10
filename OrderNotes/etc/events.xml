@@ -1,0 +1,10 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="checkout_submit_all_after">
+        <observer name="MkMage_order_notes_observer" instance="MkMage\OrderNotes\Observer\OrderNotesObserver"/>
+    </event>
+    <event name="email_order_set_template_vars_before">
+        <observer name="folio_order_notes_in_order_email" instance="MkMage\OrderNotes\Observer\OrderNotesInEmailObserver" />
+    </event>
+</config>

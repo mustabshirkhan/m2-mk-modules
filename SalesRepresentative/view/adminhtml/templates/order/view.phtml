@@ -1,0 +1,89 @@
+<?php
+/**
+ * @var $block MkMage\SalesRepresentative\Block\Adminhtml\Order\SalesOrderViewEdit
+ */
+$salesRepCollection = $block->getSalesRepCollection();
+$assignedSalesRep = $block->getAssignedSalesRep();
+$paymentOptions = $block->getPaymentStatusOptions();
+$order = $block->getOrder();
+$showSalesRep = $block->showSalesRepColumn();
+$isModuleEnable = $block->isModuleEnable();
+?>
+
+<?php if ($showSalesRep && $isModuleEnable): ?>
+    <div id="sales_rep_success" class="sales_rep_success">
+        <div id="status_image" class="success_image_status"><img src="<?= $block->getViewFileUrl('MkMage_SalesRepresentative::images/successicon.svg'); ?>" class = "success_image"/></div>
+        <div id="status"  class="status">Success</div>
+        <div id="sales_rep_message_content"></div>
+    </div>
+
+    <table class="admin__table-secondary order-account-information-table">
+        <tbody>
+        <tr>
+            <th style="background-color: transparent; padding-top: 15px"><?= /* @escapeNotVerified */ __('Commission Amount') ?>
+            </th>
+            <td style="background-color: transparent;"><?= $order->getCommissionAmount()?></td>
+        </tr>
+        <tr>
+            <th style="background-color: #f1f1f1; padding-top: 15px"><?= /* @escapeNotVerified */ __('Payment Status') ?></th>
+            <td style="background-color: #f1f1f1;">
+                <form id="update-payment-status" data-role="update-payment-status-form" action="<?= $block->getUrl('salesrepresentative/order/updatepaymentstatus') ?>">
+                    <input type="hidden" id="order_id" name="order_id" value="<?= $block->getOrderId(); ?>">
+                    <select id="paymentstatus" class="admin__control-select">
+                        <?php if ($paymentOptions): ?>
+                            <?php foreach ($paymentOptions as $key => $options): ?>
+                                <?php if ($order && $order->getPaymentStatus() == trim($options['value'])): ?>
+                                    <option value = "<?=  trim($options['value']); ?>" selected>
+                                        <?= trim($options['value']);?>
+                                    </option>
+                                <?php else: ?>
+                                    <option value = "<?=  trim($options['value']); ?>">
+                                        <?= trim($options['value']);?>
+                                    </option>
+                                <?php endif; ?>
+                            <?php endforeach;?>
+                        <?php endif; ?>
+                    </select>
+                    <button type="submit" id="update-payment-status-button" class="save">Update Payment Status</button>
+                </form>
+            </td>
+        </tr>
+        <tr>
+            <th style="background-color: transparent; padding-top: 15px"><?= /* @escapeNotVerified */ __('Sales Representative') ?></th>
+            <td style="background-color: transparent;">
+                <form id="assign-sales-rep" data-role="sales-rep-assign-form" action="<?= $block->getUrl('salesrepresentative/order/assignsalesrep') ?>">
+                    <input type="hidden" id="order_id" name="order_id" value="<?= $block->getOrderId(); ?>">
+                    <select id="salesrep" class="admin__control-select">
+                        <option value = "0">Not Assigned</option>
+                        <?php if ($salesRepCollection): ?>
+                            <?php foreach ($salesRepCollection as $salesRepData): ?>
+                                <?php if ($salesRepData->getRole()->getRoleName() == 'SalesRep'): ?>
+                                    <?php if ($assignedSalesRep && $salesRepData->getUserId() == $assignedSalesRep): ?>
+                                        <option value = "<?=  $block->escapeHtmlAttr($salesRepData->getUserId()); ?>" selected>
+                                            <?= $block->escapeHtmlAttr($salesRepData->getFirstName() . " " . $salesRepData->getLastName());?>
+                                        </option>
+                                    <?php else: ?>
+                                        <option value = "<?=  $block->escapeHtmlAttr($salesRepData->getUserId()); ?>">
+                                            <?= $block->escapeHtmlAttr($salesRepData->getFirstName() . " " . $salesRepData->getLastName());?>
+                                        </option>
+                                    <?php endif; ?>
+                                <?php endif; ?>
+                            <?php endforeach;?>
+                        <?php endif; ?>
+                    </select>
+                    <button type="submit" id="assign-sales-rep-button" class="save">Save</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <script type="text/x-magento-init">
+        {
+            "*": {
+                "MkMage_SalesRepresentative/js/salesreporder" : {
+                }
+            }
+        }
+    </script>
+<?php endif; ?>

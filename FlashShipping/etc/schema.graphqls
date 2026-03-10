@@ -1,0 +1,11 @@
+type Query {
+    getFlashShippingRate(
+        cart_id: String
+    ) : GetFlashShippingRateOutput @resolver(class: "MkMage\\FlashShipping\\Model\\Resolver\\FlashShippingRate") @doc(description: "FlashShippingRate")
+}
+
+type GetFlashShippingRateOutput @doc(description: "Cart id") {
+    cart_id: String @doc(description: "Cart Id"),
+    total_weight: Float  @doc(description: "Cart Id")
+    freight_rate: Float  @doc(description: "Cart Id")
+}

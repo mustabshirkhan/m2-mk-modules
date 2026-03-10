@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!--
+/**
+* MkMage_SalesRepresentative extension
+*
+* NOTICE OF LICENSE
+*
+* This source file is subject to the MIT License
+* that is bundled with this package in the file LICENSE.txt.
+* It is also available through the world-wide-web at this URL:
+* http://opensource.org/licenses/mit-license.php
+*
+* @category MkMage
+* @package MkMage_SalesRepresentative
+* @copyright Copyright (c) 2023-24
+* @license http://opensource.org/licenses/mit-license.php MIT License
+*/
+/**
+* Sales Representative Customer Index Edit File
+*
+* @category MkMage
+* @package MkMage_SalesRepresentative
+*/
+
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="admin-2columns-left"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="customer_form">
+            <block class="MkMage\SalesRepresentative\Block\Adminhtml\Customer\Edit\View" name="sales_representative_edit_tab_view">
+             	<arguments>
+                    <argument name="tab_label" xsi:type="string" translate="true">Sales Representatve</argument>
+                    <argument name="sort_order" xsi:type="number">100</argument>
+                </arguments>
+            </block>
+        </referenceBlock>    
+    </body>
+</page>

@@ -1,0 +1,173 @@
+<?xml version="1.0" ?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">
+                MkMage_commissionmanager_commissionmanager_listing.MkMage_commissionmanager_commissionmanager_listing_data_source
+            </item>
+        </item>
+    </argument>
+    <settings>
+        <spinner>MkMage_commissionmanager_commissionmanager_columns</spinner>
+        <deps>
+            <dep>
+                MkMage_commissionmanager_commissionmanager_listing.MkMage_commissionmanager_commissionmanager_listing_data_source
+            </dep>
+        </deps>
+    </settings>
+    <dataSource name="MkMage_commissionmanager_commissionmanager_listing_data_source"
+                component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">entity_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>MkMage_SalesRepresentative::CommissionManager</aclResource>
+        <dataProvider name="MkMage_commissionmanager_commissionmanager_listing_data_source"
+                      class="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>entity_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <listingToolbar name="listing_top">
+        <settings>
+            <sticky>true</sticky>
+        </settings>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filters name="listing_filters"/>
+        <paging name="listing_paging"/>
+
+        <paging name="listing_paging"/>   <!-- This node will add the pagination for the grid -->
+        <!-- This node will add an export button which you can export the data of the grid -->
+        <exportButton name="export_button"/>
+
+
+        <!-- This node will add the mass action select to the grid -->
+        <massaction name="listing_massaction">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="component" xsi:type="string">Magento_Ui/js/grid/tree-massactions</item>
+                </item>
+            </argument>
+            <action name="delete">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="type" xsi:type="string">delete</item>
+                        <item name="label" xsi:type="string" translate="true">Delete</item>
+                        <item name="url" xsi:type="url" path="MkMage_commissionmanager/commissionmanager/massDelete"/>
+                        <item name="confirm" xsi:type="array">
+                            <item name="title" xsi:type="string" translate="true">Delete Item</item>
+                            <item name="message" xsi:type="string" translate="true">Are you sure you want to delete
+                                selected items?
+                            </item>
+                        </item>
+                    </item>
+                </argument>
+            </action>
+        </massaction>
+    </listingToolbar>
+    <columns name="MkMage_commissionmanager_commissionmanager_columns">
+        <settings>
+            <editorConfig>
+                <param name="selectProvider" xsi:type="string">
+                    MkMage_commissionmanager_commissionmanager_listing.MkMage_commissionmanager_commissionmanager_listing.MkMage_commissionmanager_commissionmanager_columns.ids
+                </param>
+                <param name="enabled" xsi:type="boolean">true</param>
+                <param name="indexField" xsi:type="string">entity_id</param>
+                <param name="clientConfig" xsi:type="array">
+                    <item name="saveUrl" xsi:type="url" path="MkMage_commissionmanager/CommissionManager/inlineEdit"/>
+                    <item name="validateBeforeSave" xsi:type="boolean">false</item>
+                </param>
+            </editorConfig>
+            <!--childDefaults>
+                <param name="fieldAction" xsi:type="array">
+                    <item name="provider" xsi:type="string">MkMage_commissionmanager_commissionmanager_listing.MkMage_commissionmanager_commissionmanager_listing.MkMage_commissionmanager_commissionmanager_columns_editor</item>
+                    <item name="target" xsi:type="string">startEdit</item>
+                    <item name="params" xsi:type="array">
+                        <item name="0" xsi:type="string">${ $.$data.rowIndex }</item>
+                        <item name="1" xsi:type="boolean">true</item>
+                    </item>
+                </param>
+            </childDefaults-->
+        </settings>
+        <selectionsColumn name="ids">
+            <settings>
+                <indexField>entity_id</indexField>
+            </settings>
+        </selectionsColumn>
+        <column name="entity_id">
+            <settings>
+                <filter>text</filter>
+                <sorting>asc</sorting>
+                <label translate="true">ID</label>
+            </settings>
+        </column>
+        <column name="entity_id">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Entity Id</label>
+            </settings>
+        </column>
+        <!--		<column name="order_id" class="MkMage\SalesRepresentative\Ui\Component\Listing\Column\OrderLink">-->
+        <!--			<settings>-->
+        <!--				<filter>text</filter>-->
+        <!--				<label translate="true">Order Id</label>-->
+        <!--			</settings>-->
+        <!--		</column>-->
+        <column name="order_id" class="MkMage\SalesRepresentative\Ui\Component\Listing\Column\OrderLink">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="bodyTmpl" xsi:type="string">ui/grid/cells/html</item>
+                    <item name="filter" xsi:type="string">text</item>
+                    <item name="sortOrder" xsi:type="number">100</item>
+                    <item name="label" xsi:type="string" translate="true">Shipping Number</item>
+                </item>
+            </argument>
+        </column>
+        <column name="commission_rate">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Commission Rate</label>
+            </settings>
+        </column>
+        <column name="commission_amount">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Commission Amount</label>
+            </settings>
+        </column>
+        <column name="sales_representative_id">
+            <argument name="data" xsi:type="array">
+                <item name="options" xsi:type="object">
+                    MkMage\SalesRepresentative\Model\CommissionManager\Source\SalesRepOptions
+                </item>
+                <item name="config" xsi:type="array">
+                    <item name="filter" xsi:type="string">select</item>
+                    <item name="component" xsi:type="string">Magento_Ui/js/grid/columns/select</item>
+                    <item name="dataType" xsi:type="string">select</item>
+                    <item name="label" xsi:type="string" translate="true">Sales Representative</item>
+                </item>
+                <item name="sortOrder" xsi:type="number">50</item>
+            </argument>
+        </column>
+        <column name="payment_status">
+            <argument name="data" xsi:type="array">
+                <item name="options" xsi:type="object">
+                    MkMage\SalesRepresentative\Model\CommissionManager\Source\PaymentStatus
+                </item>
+                <item name="config" xsi:type="array">
+                    <item name="filter" xsi:type="string">select</item>
+                    <item name="component" xsi:type="string">Magento_Ui/js/grid/columns/select</item>
+                    <item name="dataType" xsi:type="string">select</item>
+                    <item name="label" xsi:type="string" translate="true">Payment Status</item>
+                </item>
+                <item name="sortOrder" xsi:type="number">60</item>
+            </argument>
+        </column>
+    </columns>
+</listing>

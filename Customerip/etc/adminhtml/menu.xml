@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+
+        <add id="MkMage_Customerip::title"
+             title="Online Customer IP"
+             module="MkMage_Customerip"
+             sortOrder="10"
+             parent="MkMage_Core::MkMage_extensions"
+             resource="MkMage_Customerip::title"/>
+
+        <add id="MkMage_Customerip::configuration"
+             title="Configuration"
+             module="MkMage_Customerip"
+             sortOrder="20"
+             parent="MkMage_Customerip::title"
+             action="adminhtml/system_config/edit/section/customerip"
+             resource="MkMage_Customerip::configuration"/>
+    </menu>
+</config>

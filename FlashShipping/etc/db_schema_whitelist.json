@@ -1,0 +1,10 @@
+{
+    "sales_shipment_track": {
+        "column": {
+            "is_pickup_notified": true,
+            "print_label": true,
+            "is_print_label_sent": true,
+            "flash_ticket_pickup_id": true
+        }
+    }
+}

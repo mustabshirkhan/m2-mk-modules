@@ -1,0 +1,6 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+	<menu>
+		<add id="MkMage_SalesRepresentative::MkMage_commissionmanager_commissionmanager" title="Commission Manager" module="MkMage_SalesRepresentative" sortOrder="100" resource="Magento_Backend::content" action="MkMage_commissionmanager/commissionmanager/index"/>
+	</menu>
+</config>

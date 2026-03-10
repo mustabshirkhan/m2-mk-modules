@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * MkMage
+
+ * @category   MkMage
+ * @package    MkMage_NewsletterOverrideGraphQl
+
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="MkMage_NewsletterOverrideGraphQl" setup_version="1.0.0">
+        <sequence>
+            <module name="Magento_Newsletter"/>
+            <module name="Magento_Backend"/>
+            <module name="Magento_GraphQl"/>
+        </sequence>
+    </module>
+</config>

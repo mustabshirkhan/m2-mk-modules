@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="customer_visitor" resource="default" >
+        <column xsi:type="text" name="customer_ip"  nullable="true" comment="Customer IP" />
+    </table>
+</schema>

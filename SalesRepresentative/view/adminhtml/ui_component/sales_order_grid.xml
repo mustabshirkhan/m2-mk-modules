@@ -1,0 +1,37 @@
+<!--
+/**
+* MkMage_SalesRepresentative extension
+*
+* NOTICE OF LICENSE
+*
+* This source file is subject to the MIT License
+* that is bundled with this package in the file LICENSE.txt.
+* It is also available through the world-wide-web at this URL:
+* http://opensource.org/licenses/mit-license.php
+*
+* @category MkMage
+* @package MkMage_SalesRepresentative
+* @copyright Copyright (c) 2023-24
+* @license http://opensource.org/licenses/mit-license.php MIT License
+*/
+/**
+* Sales Representative Order Grid File
+*
+* @category MkMage
+* @package MkMage_SalesRepresentative
+*/
+
+-->
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <columns name="sales_order_columns">
+        <column name="sales_representative_id" class="MkMage\SalesRepresentative\Ui\Component\Listing\Column\SalesRep">
+            <settings>
+                <filter>select</filter>
+                <sortable>true</sortable>
+                <options class="MkMage\SalesRepresentative\Model\Customer\Attribute\Source\SalesRepresentativeSource"/>
+                <dataType>select</dataType>
+                <label translate="true">Sales Representative</label>
+            </settings>
+        </column>
+    </columns>
+</listing>

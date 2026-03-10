@@ -1,0 +1,54 @@
+<style type="text/css">
+    .account .page-main .MkMage-sr_container .page-title-wrapper .order-date {
+        margin: 20px 0 0 0
+    }
+
+    .MkMage-sr_container {
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        padding: 0
+    }
+
+    .aw-sr_container .page-title-wrapper {
+        padding-right: 20px
+    }
+
+    .MkMage_sales-rep-manager-info {
+        width: 45%;
+        margin-left: auto;
+        border: 2px solid #006bb4;
+        border-radius: 5px;
+        padding: 10px 7px;
+    }
+
+</style>
+<?php
+/** @var  $block \MkMage\SalesRepresentative\Block\SalesRepInfo */
+$salesRepData = $block->getSalesRepInfo();
+$moduleEnable = $block->isModuleEnable();
+if ($moduleEnable && $salesRepData) {
+    ?>
+    <div class="MkMage_sales-rep-manager-info ">
+        <div style="width: 50%;float: left">
+            <p>Your Manager:</p>
+            <p><strong><?= $salesRepData["name"] ?></strong></p>
+            <p><?= $salesRepData["salesrep_email"] ?></p>
+            <p><?= $salesRepData["phone_number"] ?></p>
+        </div>
+        <?php
+        if (!empty($salesRepData['avatar'])) {
+
+            ?>
+            <div style="width: 50%;float: left">
+                <img src="<?= $block->getMediaUrl($salesRepData['avatar']) ?>"
+                     style="width: 180px;height: 150px;float: right"/>
+            </div>
+            <?php
+        }
+        ?>
+    </div>
+
+    <?php
+}
+?>

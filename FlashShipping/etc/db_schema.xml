@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+/**
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="sales_shipment_track" resource="default" engine="innodb" comment="MkMage_FlashShipping">
+        <column xsi:type="varchar" name="print_label" nullable="true" comment="Is Pickup Notified"
+        />
+        <column xsi:type="varchar" name="flash_ticket_pickup_id" nullable="true"
+                comment="Flash Ticket Pickup Id"/>
+        <column xsi:type="boolean" name="is_pickup_notified" nullable="false"
+                comment="Is Pickup Notified"/>
+        <column xsi:type="boolean" name="is_print_label_sent" nullable="false"
+                comment="Is Print Label Email Sent"/>
+    </table>
+</schema>

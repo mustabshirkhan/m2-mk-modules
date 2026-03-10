@@ -1,0 +1,115 @@
+<?xml version="1.0"?>
+<!--
+
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="MkMage\SalesRepresentative\Api\Data\GridInterface"
+                type="MkMage\SalesRepresentative\Model\SalesRep"/>
+
+    <virtualType name="MkMage\SalesRepresentative\Model\ResourceModel\SalesRep\SalesRep\Collection"
+                 type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">MkMage_sales_reps</argument>
+            <argument name="resourceModel" xsi:type="string">MkMage\SalesRepresentative\Model\ResourceModel\SalesRep
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="salesrepresentative_grid_list_data_source" xsi:type="string">
+                    MkMage\SalesRepresentative\Model\ResourceModel\SalesRep\SalesRep\Collection
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <preference for="Magento\User\Block\User\Edit\Tabs" type="MkMage\SalesRepresentative\Block\User\Edit\Tabs"/>
+    <preference for="Magento\User\Block\User\Edit\Form" type="MkMage\SalesRepresentative\Block\User\Edit\Form"/>
+    <preference for="Magento\User\Block\Role\Edit" type="MkMage\SalesRepresentative\Block\Role\Edit"/>
+    <preference for="Magento\Framework\Data\Form\Element\Image"
+                type="MkMage\SalesRepresentative\Block\Adminhtml\Form\Image"/>
+    <preference for="MkMage\SalesRepresentative\Block\Adminhtml\Form\Image"
+                type="MkMage\SalesRepresentative\Block\Adminhtml\Form\Renderer\Image"/>
+
+    <type name="Magento\User\Model\User">
+        <plugin name="save_additional_info_in_salesrep_entity"
+                type="MkMage\SalesRepresentative\Model\Plugin\User\Save"/>
+    </type>
+
+    <type name="Magento\Authorization\Model\Role">
+        <plugin name="save_advanced_permission_to_role" type="MkMage\SalesRepresentative\Model\Plugin\Role\Save"/>
+    </type>
+
+    <preference for="Magento\Customer\Model\Indexer\Source"
+                type="Magento\Customer\Model\ResourceModel\Customer\Collection"/>
+    <virtualType name="Magento\Sales\Model\ResourceModel\Order\Grid" type="Magento\Sales\Model\ResourceModel\Grid">
+        <arguments>
+            <argument name="columns" xsi:type="array">
+                <item name="sales_representative_id" xsi:type="string">sales_order.sales_representative_id</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <!--    <type name="Magento\Customer\Model\ResourceModel\Customer\Collection">-->
+    <!--        <plugin name="customer_group_filter_plugin" type="MkMage\SalesRepresentative\Model\Plugin\Customer\CustomerGroupFilterPlugin"/>-->
+    <!--    </type>-->
+    <type name="Magento\Customer\Ui\Component\DataProvider">
+        <plugin name="custom_customer_grid"
+                type="MkMage\SalesRepresentative\Model\Plugin\Customer\Ui\Component\DataProvider" sortOrder="10"
+                disabled="false"/>
+    </type>
+    <type name="Magento\Customer\Controller\Adminhtml\Index\Edit">
+        <plugin name="customer_edit_restriction"
+                type="MkMage\SalesRepresentative\Model\Plugin\Customer\Restrict\EditView" sortOrder="10"
+                disabled="false"/>
+    </type>
+    <type name="Magento\Sales\Controller\Adminhtml\Order\View">
+        <plugin name="order_view_restriction"
+                type="MkMage\SalesRepresentative\Model\Plugin\Order\Restrict\View" sortOrder="10"
+                disabled="false"/>
+    </type>
+    <type name="Magento\Customer\Ui\Component\Listing\AttributeRepository">
+        <plugin name="hide_sales_rep_field_from_grid"
+                type="MkMage\SalesRepresentative\Model\Plugin\Customer\Ui\Component\HideSalesRepColumn" sortOrder="10"
+                disabled="false"/>
+    </type>
+
+    <!-- Commission Manager -->
+    <preference for="MkMage\SalesRepresentative\Api\CommissionManagerRepositoryInterface"
+                type="MkMage\SalesRepresentative\Model\CommissionManagerRepository"/>
+    <preference for="MkMage\SalesRepresentative\Api\Data\CommissionManagerInterface"
+                type="MkMage\SalesRepresentative\Model\CommissionManager"/>
+    <preference for="MkMage\SalesRepresentative\Api\Data\CommissionManagerSearchResultsInterface"
+                type="Magento\Framework\Api\SearchResults"/>
+    <preference for="Magento\Sales\Model\ResourceModel\Order\Grid\Collection"
+                type="MkMage\SalesRepresentative\Model\ResourceModel\Order\Grid\Collection"/>
+    <virtualType name="MkMage\SalesRepresentative\Model\ResourceModel\CommissionManager\Grid\Collection"
+                 type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">MkMage_commission_manager</argument>
+            <argument name="resourceModel" xsi:type="string">
+                MkMage\SalesRepresentative\Model\ResourceModel\CommissionManager\Collection
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="MkMage_commissionmanager_commissionmanager_listing_data_source" xsi:type="string">
+                    MkMage\SalesRepresentative\Model\ResourceModel\CommissionManager\Grid\Collection
+                </item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="Magento\Sales\Model\ResourceModel\Order\Grid" type="Magento\Sales\Model\ResourceModel\Grid">
+        <arguments>
+            <argument name="columns" xsi:type="array">
+                <item name="commission_rate" xsi:type="string">sales_order.commission_rate</item>
+                <item name="commission_amount" xsi:type="string">sales_order.commission_amount</item>
+                <item name="sales_representative_id" xsi:type="string">sales_order.sales_representative_id</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <!-- Commission Manager -->
+</config>

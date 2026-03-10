@@ -1,0 +1,7 @@
+{
+    "customer_visitor": {
+        "column": {
+            "customer_ip": true
+        }
+    }
+}

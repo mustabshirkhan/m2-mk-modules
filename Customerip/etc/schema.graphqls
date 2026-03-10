@@ -1,0 +1,19 @@
+type Mutation {
+    setCustomerIp(input: SetCustomerIpInput @doc(description: "An optional input object that assigns the specified ID to the cart.")): CustomerIpOutput @resolver(class: "\\MkMage\\Customerip\\Model\\Resolver\\VisitorResolver") @doc(description:"Order Notes Output")
+}
+input SetCustomerIpInput @doc(description: "Order note request.") {
+    customer_email: String @doc(description: "The unique ID of a `Cart` object.")
+    ip: String @doc(description: "Order notes.")
+}
+type CustomerIpOutput @doc(description: "Contains the results of the request to place an order.") {
+    visitor: Visitor! @doc(description: "Success Message")
+}
+type Visitor @doc(description: "Contains the order ID.") {
+    visitor_id: Int
+    customer_id: Int
+    customer_ip: String
+}
+
+type StoreConfig {
+    customerip_module_enable : Boolean @resolver(class: "\\MkMage\\Customerip\\Model\\Resolver\\StoreConfigResolver")
+}
